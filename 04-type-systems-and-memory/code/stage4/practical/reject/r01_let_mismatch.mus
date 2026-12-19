@@ -1,0 +1,3 @@
+// reject line 3: the value of 'count' is a Str but it is declared Int
+let fine: Int = 1
+let count: Int = "three"

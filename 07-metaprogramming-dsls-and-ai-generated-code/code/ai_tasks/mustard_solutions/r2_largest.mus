@@ -1,0 +1,9 @@
+// r2: the largest element of a list
+let xs = [12, 45, 7, 23, 56, 89, 34]
+let best = xs[0]
+let i = 1
+while i < len(xs) {
+    if xs[i] > best { best = xs[i] }
+    i = i + 1
+}
+print best

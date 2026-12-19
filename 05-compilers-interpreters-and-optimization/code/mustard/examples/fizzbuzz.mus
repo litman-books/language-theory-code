@@ -1,0 +1,15 @@
+// fizzbuzz.mus -- if / else if / else and a while loop.
+
+let n = 1
+while n <= 15 {
+  if n % 15 == 0 {
+    print "FizzBuzz"
+  } else if n % 3 == 0 {
+    print "Fizz"
+  } else if n % 5 == 0 {
+    print "Buzz"
+  } else {
+    print n
+  }
+  n = n + 1
+}

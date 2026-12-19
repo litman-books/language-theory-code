@@ -1,0 +1,6 @@
+called from the top level:
+  show_x sees the global x
+called from inside caller():
+  show_x sees the global x
+scale(5) = 50
+tripler(5) = 50

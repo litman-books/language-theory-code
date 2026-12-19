@@ -1,0 +1,7 @@
+// Task: print how many times 64 can be halved before it reaches 1.
+let n = 64
+let steps = 0
+while n > 1 {
+    steps = steps + 1
+}
+print steps

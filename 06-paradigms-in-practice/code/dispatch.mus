@@ -1,0 +1,50 @@
+// dispatch.mus -- three ways to decide WHICH code runs for a call.
+// Run it from this chapter's code folder:
+//   python3 mustard/mustard.py dispatch.mus
+// (Tree-walker only: the methods are closures.)
+
+// 1. Objects as Records of closures. One call site, s.area(), runs different code
+//    for each shape: DYNAMIC DISPATCH by looking the field up at run time.
+fn square(side) { return { kind: "square", area: fn() => side * side } }
+fn rect(w, h) { return { kind: "rect", area: fn() => w * h } }
+fn triangle(b, h) { return { kind: "triangle", area: fn() => b * h / 2 } }
+
+let shapes = [square(3), rect(2, 5), triangle(4, 3)]
+print map(shapes, fn(s) => s.kind + " " + str(s.area()))
+print "total area:", reduce(shapes, fn(sum, s) => sum + s.area(), 0)
+
+// 2. The functional alternative: plain data, and ONE function that branches on the
+//    kind. Adding an operation (perimeter) is one new function here; adding a shape
+//    means editing every such function. Objects make the opposite trade.
+fn area(s) {
+    if s.kind == "square" { return s.side * s.side }
+    if s.kind == "rect" { return s.w * s.h }
+    return s.b * s.h / 2
+}
+let plain = [{ kind: "square", side: 3 }, { kind: "rect", w: 2, h: 5 }, { kind: "triangle", b: 4, h: 3 }]
+print map(plain, area)
+
+// 3. Prototypes, as in Self and JavaScript: an object with no method of its own
+//    DELEGATES to its proto. Methods take the receiver explicitly, as Python's self.
+let animal = { name: "animal", speak: fn(self) => self.name + " makes a sound" }
+let dog = { proto: animal, name: "Rex", speak: fn(self) => self.name + " barks" }
+let puppy = { proto: dog, name: "Bit" }
+let cat = { proto: animal, name: "Tom" }
+
+fn lookup(obj, name) {
+    let o = obj
+    while not has(o, name) {
+        if not has(o, "proto") { return nil }
+        o = o.proto
+    }
+    return o[name]
+}
+
+fn send(obj, name) {
+    let method = lookup(obj, name)
+    if method == nil { return obj.name + " does not understand " + name }
+    return method(obj)
+}
+
+print map([dog, puppy, cat], fn(x) => send(x, "speak"))
+print send(puppy, "fly")

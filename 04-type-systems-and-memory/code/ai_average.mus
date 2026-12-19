@@ -1,0 +1,7 @@
+// ai_average.mus -- the kind of function an assistant writes in a hurry.
+//   cd stage4 && python3 mustard.py ../ai_average.mus
+fn average(total: Int, count: Int) -> Float {
+  if count == 0 { return nil }
+  return total / count
+}
+print average(11, 3)

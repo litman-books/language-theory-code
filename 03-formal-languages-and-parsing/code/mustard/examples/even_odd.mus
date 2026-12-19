@@ -1,0 +1,14 @@
+// even_odd.mus -- mutual recursion. Functions are HOISTED: every fn in a block is
+// bound before the block runs, so is_even may call is_odd, which is declared below it.
+
+fn is_even(n) {
+  if n == 0 { return true }
+  return is_odd(n - 1)
+}
+
+fn is_odd(n) {
+  if n == 0 { return false }
+  return is_even(n - 1)
+}
+
+print is_even(10), is_odd(7), is_even(7)

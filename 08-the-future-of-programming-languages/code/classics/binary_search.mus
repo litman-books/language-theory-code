@@ -1,0 +1,36 @@
+// binary_search.mus -- find a value in a SORTED list by halving the search range.
+// Each step discards half of what is left, so 1000 elements need at most 10 steps.
+
+fn binary_search(xs, target) {
+    let lo = 0
+    let hi = len(xs) - 1
+    let steps = 0
+    while lo <= hi {
+        steps = steps + 1
+        let mid = (lo + hi) / 2
+        if xs[mid] == target {
+            return [mid, steps]
+        }
+        if xs[mid] < target {
+            lo = mid + 1
+        } else {
+            hi = mid - 1
+        }
+    }
+    return [-1, steps]
+}
+
+let xs = []
+let i = 0
+while i < 1000 {
+    append(xs, i * 3)
+    i = i + 1
+}
+
+let targets = [0, 3, 2997, 1500, 1501, 42, -5, 3000]
+i = 0
+while i < len(targets) {
+    let found = binary_search(xs, targets[i])
+    print "find " + str(targets[i]) + ": index " + str(found[0]) + " after " + str(found[1]) + " steps"
+    i = i + 1
+}

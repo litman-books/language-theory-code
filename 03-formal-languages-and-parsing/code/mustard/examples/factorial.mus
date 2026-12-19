@@ -1,0 +1,24 @@
+// factorial.mus -- recursion, and the same computation as a loop.
+
+fn fact(n) {
+  if n <= 1 {
+    return 1
+  }
+  return n * fact(n - 1)
+}
+
+fn fact_loop(n) {
+  let result = 1
+  while n > 1 {
+    result = result * n
+    n = n - 1          // parameters are ordinary variables of the call's frame
+  }
+  return result
+}
+
+let i = 0
+while i <= 10 {
+  print i, fact(i), fact_loop(i)
+  i = i + 1
+}
+print "25! =", fact(25)  // Ints never overflow

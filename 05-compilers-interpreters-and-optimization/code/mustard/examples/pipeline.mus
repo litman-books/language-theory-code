@@ -1,0 +1,5 @@
+// pipeline.mus -- one line to push through every stage of the pipeline.
+//   python3 mustard.py --tokens examples/pipeline.mus   characters -> tokens
+//   python3 mustard.py --ast examples/pipeline.mus      tokens -> tree
+//   python3 mustard.py examples/pipeline.mus            tree -> value
+print (8 - 2) * 7 % 10; print 3 * (4 + 5) / 2

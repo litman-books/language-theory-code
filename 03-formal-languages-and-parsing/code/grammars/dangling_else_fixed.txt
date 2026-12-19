@@ -1,0 +1,6 @@
+# dangling_else_fixed.txt -- the same sentences, rewritten so that every else belongs
+# to the nearest unmatched if. M is a "matched" statement (every if inside has its else);
+# U is an "unmatched" one. Only an M may stand between then and else.
+S -> M | U
+M -> if c then M else M | x
+U -> if c then S | if c then M else U

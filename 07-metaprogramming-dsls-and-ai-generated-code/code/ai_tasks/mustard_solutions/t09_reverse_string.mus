@@ -1,0 +1,9 @@
+// t09: reverse a string
+let s = "stressed"
+let out = ""
+let i = len(s) - 1
+while i >= 0 {
+    out = out + s[i]
+    i = i - 1
+}
+print out

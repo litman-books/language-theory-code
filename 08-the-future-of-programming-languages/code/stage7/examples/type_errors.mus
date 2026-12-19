@@ -1,0 +1,16 @@
+// type_errors.mus -- WRONG on purpose. The checker reports every error before anything
+// runs:  python3 mustard.py examples/type_errors.mus
+// Run it anyway with --no-check to see which mistakes would only appear at run time.
+
+fn average(a: Int, b: Int) -> Float {
+  return (a + b) / 2.0
+}
+
+let count: Int = "three"            // a Str where an Int was promised
+print average(1)                    // one argument missing
+print average(1, true)              // a Bool where an Int was promised
+if count { print "nonzero" }        // a condition must be a Bool
+
+fn sign(n: Int) -> Str {
+  if n < 0 { return "negative" }    // falls off the end when n >= 0
+}

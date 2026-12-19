@@ -1,0 +1,59 @@
+// word_frequency.mus -- count the words of a text and list the most frequent ones.
+// A Record maps each word to its count. Mustard has no sort, so the top five are found
+// by picking the largest remaining count five times (ties: alphabetical order).
+
+// A string cannot span lines, but a line may end with + and continue on the next.
+let text = "The lexer reads characters and makes tokens. The parser reads the tokens and builds a tree. " +
+    "The checker walks the tree, and the interpreter walks the tree again. A compiler turns the tree " +
+    "into code, and the machine runs the code. Tokens, trees, code: the parts of a language."
+
+// Lower-case it and keep only letters; everything else separates words.
+fn words_of(s) {
+    let words = []
+    let word = ""
+    let low = lower(s)
+    let i = 0
+    while i < len(low) {
+        let ch = low[i]
+        if ch >= "a" and ch <= "z" {
+            word = word + ch
+        } else if word != "" {
+            append(words, word)
+            word = ""
+        }
+        i = i + 1
+    }
+    if word != "" {
+        append(words, word)
+    }
+    return words
+}
+
+let words = words_of(text)
+let counts = {}
+let i = 0
+while i < len(words) {
+    counts[words[i]] = get(counts, words[i], 0) + 1
+    i = i + 1
+}
+
+let distinct = keys(counts)
+print "words:", len(words), "distinct:", len(distinct)
+let used = {}
+let rank = 1
+while rank <= 5 {
+    let best = nil
+    i = 0
+    while i < len(distinct) {
+        let w = distinct[i]
+        if not has(used, w) {
+            if best == nil or counts[w] > counts[best] or (counts[w] == counts[best] and w < best) {
+                best = w
+            }
+        }
+        i = i + 1
+    }
+    used[best] = true
+    print str(rank) + ". " + best + " " + str(counts[best])
+    rank = rank + 1
+}

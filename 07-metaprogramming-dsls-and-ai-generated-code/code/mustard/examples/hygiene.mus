@@ -1,0 +1,29 @@
+// hygiene.mus -- why macro expansion must rename the macro's own variables.
+//
+// Both macros below declare a helper variable. The CALLS below happen to use the
+// same names for their own variables. Run it twice and compare:
+//     python3 mustard.py examples/hygiene.mus                 (hygienic: correct)
+//     python3 mustard.py --no-hygiene examples/hygiene.mus    (variable capture: wrong)
+//     python3 mustard.py --expand examples/hygiene.mus        (see tmp_1, i_2, ...)
+
+macro swap(a, b) {
+    let tmp = a
+    a = b
+    b = tmp
+}
+
+macro repeat(n, body) {
+    let i = 0
+    while i < n {
+        body
+        i = i + 1
+    }
+}
+
+let tmp = "first"
+let other = "second"
+swap!(tmp, other)
+print "after swap:", tmp, other              // hygienic: second first
+
+let i = 7
+repeat!(3) { print "the caller's i is", i }  // hygienic: 7, three times

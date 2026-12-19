@@ -1,0 +1,9 @@
+// accept: unannotated code is Any, and Any is consistent with every type
+fn twice(x) {
+  return x + x
+}
+fn shout(s: Str) -> Str { return s + "!" }
+let n: Int = twice(21)
+let loud: Str = shout(twice("ha"))
+let flag = true
+if flag { print n, loud }

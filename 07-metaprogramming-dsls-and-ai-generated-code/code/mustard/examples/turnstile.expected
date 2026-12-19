@@ -1,0 +1,7 @@
+machine turnstile: 2 states, 4 transitions, reads words
+"coin push" -> locked: accept
+"coin" -> unlocked: reject
+"push push coin" -> unlocked: reject
+"coin coin push" -> locked: accept
+"" -> locked: accept
+"coin kick" -> stuck in unlocked on kick: reject

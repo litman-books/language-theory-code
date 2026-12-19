@@ -1,0 +1,144 @@
+DESIGN BRIEF TEMPLATE -- Project 1, The Design Brief and the First Pipeline
+===========================================================================
+
+How to use this file
+  * Copy it, fill in every numbered section, delete the [bracketed guidance], and
+    export the result as a PDF named design-brief.pdf at the top of your repository.
+  * Three to six pages is the usual length. Tables may be drawn however your editor
+    draws them; keep the columns.
+  * Every decision here is yours. You may ask an assistant to explain a term or to
+    critique a draft; you may not ask it to choose your trend. Log every use in
+    ai-log.txt.
+  * Lines marked "Mustard would say" are the book's own language used as a worked
+    example of the level of detail expected. Do not copy them; your language must
+    differ from Mustard in syntax and in at least one semantic decision tied to your
+    trend.
+
+
+0. NAME AND ONE-LINE PITCH
+--------------------------
+Name:
+Pitch (one sentence: who it is for and what it makes easy):
+
+[Mustard would say: "Mustard: a teaching language small enough to read in a week,
+whose implementation is written to be read."]
+
+
+1. AUDIENCE
+-----------
+[Real people with a real problem. "Programmers" is not an audience.]
+  * Who they are, and what they write today, in what language:
+  * What goes wrong for them now (be concrete: an error, a delay, a misunderstanding):
+  * What they already know (this sets your cost of learning):
+  * Who could be excluded or harmed by the choices below, and how you will avoid it
+    (accessibility, readers of other human languages, misuse):
+
+
+2. THE TREND, AND WHY
+---------------------
+Trend (from the menu in Chapter 1, Section 1.11, or proposed):
+  * The problem it solves for THIS audience:
+  * Precedent: one or two real languages that already do this, and what you will do
+    differently from each:
+  * The week it first changes your pipeline (lexer, parser, checker, VM...):
+  * Its consequence for arithmetic THIS week (the semantic decision it motivates):
+  * If you proposed a trend not on the menu: why it is big enough to carry eight weeks:
+
+
+3. DESIGN CRITERIA, RANKED
+--------------------------
+[Rank all six. A ranking means: when two criteria conflict, the higher one wins. For
+every adjacent pair, name a program where they collide and say what your language
+does.]
+
+  RANK  CRITERION          WHAT IT MEANS HERE    TRADE-OFF ACCEPTED    A PROGRAM WHERE IT DECIDES
+  1
+  2
+  3
+  4
+  5
+  6
+
+  Criteria: readability, writability, reliability, expressiveness, performance,
+  cost of learning.
+
+[Mustard would say, for one row: "1  reliability -- Int / Int is floor division so
+that (a / b) * b + a % b == a always holds -- C and Java programmers must unlearn
+truncation -- print -7 / 2 prints -4."]
+
+
+4. TEN SAMPLE PROGRAMS
+----------------------
+[Short programs in your INTENDED syntax, covering the language you plan to have by
+Week 7, not only this week's calculator. For each one give the program, exactly what
+it prints, and the week it should first run. At least three must run in your Week 1
+pipeline. At least two must show an error, with the exact message your language
+prints. These become your first conformance tests.]
+
+  #1  Shows:                                   First runs in: Week 1
+      Program:
+
+      Prints:
+
+  #2 ... #10  (same shape)
+
+
+5. WHAT THE LANGUAGE WILL NOT DO
+--------------------------------
+[At least five non-goals. Each one: the feature, one sentence on why not, and who
+pays for its absence.]
+
+  1.
+  2.
+  3.
+  4.
+  5.
+
+
+6. THE WEEK 1 SUBSET -- the first draft of your specification
+--------------------------------------------------------------
+[Write every sentence so that a test could check it.]
+
+6.1 Lexical structure
+  * Token classes (numbers, operators, keywords, separators):
+  * Comments and whitespace:
+  * Where statements end (newlines? semicolons? both?):
+  * What is a lexical error (give one example and its message):
+
+6.2 Grammar (EBNF), with a precedence and associativity table
+  program    = ...
+  expression = ...
+
+  LEVEL (loosest first)   OPERATORS   ASSOCIATIVITY
+
+6.3 Semantics
+  * Number types, and what mixing them does:
+  * Each operator, including division and remainder (give -7 and 2 as a worked case):
+  * Overflow (does it exist?):
+  * Evaluation order:
+  * What printing a value shows (format of each number type):
+
+6.4 Errors
+  * One lexical, one syntax and one runtime example, each with the exact message,
+    its line:col, and the exit status:
+
+
+7. DISTINCTIVENESS FROM MUSTARD
+-------------------------------
+  * Syntax differences (at least two that a reader sees at once):
+  * Semantic decision(s) tied to your trend, and why:
+  [Each difference also gets an entry in design-log.txt.]
+
+
+8. RISKS AND OPEN QUESTIONS
+---------------------------
+  * The part of this design most likely to be wrong, and how you will find out:
+  * A classic problem (sieve, Hanoi, N-Queens, merge sort, BFS...) your trend should
+    make easier, and one it may make harder:
+
+
+9. AI USE
+---------
+  * Which sections an assistant critiqued, and what you changed as a result (details
+    in ai-log.txt):
+  * Statement: "I chose this trend and these rankings myself."   Signed:

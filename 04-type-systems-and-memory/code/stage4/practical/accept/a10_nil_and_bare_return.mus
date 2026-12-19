@@ -1,0 +1,13 @@
+// accept: -> Nil functions may fall off the end or use a bare return
+fn log(message: Str) -> Nil {
+  if message == "" {
+    return
+  }
+  print "log:", message
+}
+fn untyped_result() {
+  print "no annotation: the result is Any"
+}
+log("")
+log("hello")
+untyped_result()

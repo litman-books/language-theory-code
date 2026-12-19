@@ -1,0 +1,51 @@
+// closures.mus -- functions are values: return them, store them, pass them.
+// (Tree-walker only: the VM does not support closures yet.)
+
+// A counter whose count lives in the closure's environment, not in a global.
+fn make_counter() {
+    let count = 0
+    return fn() {
+        count = count + 1
+        return count
+    }
+}
+
+let a = make_counter()
+let b = make_counter()
+print a(), a(), a()      // 1 2 3
+print b()                // 1: b has its own count
+
+// A function that builds functions.
+fn adder(n: Int) -> fn(Int) -> Int {
+    return fn(x: Int) -> Int => x + n
+}
+let add10 = adder(10)
+print add10(5)           // 15
+
+// compose(f, g) is the function x => f(g(x)).
+fn compose(f, g) {
+    return fn(x) => f(g(x))
+}
+let inc_then_double = compose(fn(x) => x * 2, adder(1))
+print inc_then_double(4) // (4 + 1) * 2 = 10
+
+// A nested named function is a closure too: it sees the enclosing parameter.
+fn power_of(exponent) {
+    fn raise(base) {
+        let result = 1
+        let k = 0
+        while k < exponent {
+            result = result * base
+            k = k + 1
+        }
+        return result
+    }
+    return raise
+}
+let cube = power_of(3)
+print map([1, 2, 3, 4], cube)
+
+// Anonymous functions can be called right away, and stored in records.
+print (fn(x, y) => x * y)(6, 7)
+let ops = { twice: fn(x) => 2 * x, square: fn(x) => x * x }
+print ops.twice(21), ops.square(9)

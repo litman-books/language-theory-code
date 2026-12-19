@@ -1,0 +1,6 @@
+REORDER REPORT
+widget    order 21 x $1.25 = $26.25
+sprocket  order 20 x $0.50 = $10.00
+gizmo     order 9 x $19.99 = $179.91
+items to reorder: 3
+total cost: $216.16

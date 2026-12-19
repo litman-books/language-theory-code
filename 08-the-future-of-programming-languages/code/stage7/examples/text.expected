@@ -1,0 +1,4 @@
+["Alpha", "BETA", "Gamma"] 3
+alpha | beta | gamma
+count: 3, list: [1, 2.5, "x"]
+32 -2 42

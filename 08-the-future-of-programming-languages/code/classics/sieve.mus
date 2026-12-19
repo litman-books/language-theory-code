@@ -1,0 +1,43 @@
+// sieve.mus -- the Sieve of Eratosthenes: every prime below N.
+// Cross out the multiples of each prime, starting at its square; what is left is prime.
+
+let N = 20000
+let is_prime = []
+let i = 0
+while i < N {
+    append(is_prime, true)
+    i = i + 1
+}
+is_prime[0] = false
+is_prime[1] = false
+
+let p = 2
+while p * p < N {
+    if is_prime[p] {
+        let m = p * p
+        while m < N {
+            is_prime[m] = false
+            m = m + p
+        }
+    }
+    p = p + 1
+}
+
+let primes = []
+i = 0
+while i < N {
+    if is_prime[i] {
+        append(primes, i)
+    }
+    i = i + 1
+}
+
+let first = []
+i = 0
+while i < 10 {
+    append(first, primes[i])
+    i = i + 1
+}
+print "first ten primes:", first
+print "primes below " + str(N) + ":", len(primes)
+print "largest:", primes[len(primes) - 1]

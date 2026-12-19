@@ -1,0 +1,4 @@
+# dangling_else_braces_factored.txt -- dangling_else_braces.txt left-factored. LL(1),
+# because a statement is only ever followed by } or the end, never by else.
+S    -> if c { S } Rest | x
+Rest -> else { S } | eps

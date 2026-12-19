@@ -1,0 +1,10 @@
+// division.mus -- every language must decide what 7 / 2 means.
+// Mustard: Int / Int is an Int rounded DOWN (like Python's //), and % is the matching
+// remainder, so (a / b) * b + a % b == a for every a and every b that is not 0.
+
+print 7 / 2, 7 % 2            // 3 1
+print -7 / 2, -7 % 2          // -4 1   (rounded down, not toward zero as in C)
+print (-7 / 2) * 2 + -7 % 2   // -7: the identity holds
+print 7.0 / 2, 7 / 2.0        // a Float on either side means ordinary division: 3.5 3.5
+print 0.1 + 0.2               // Floats are binary fractions: 0.30000000000000004
+print 2 * 1000000000 * 1000000000 * 1000000000   // Ints never overflow

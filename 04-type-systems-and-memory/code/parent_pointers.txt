@@ -1,0 +1,13 @@
+# parent_pointers.txt -- a parse tree whose children point back at their parent.
+#   cd stage4 && python3 heap_sim.py --script ../parent_pointers.txt
+new Tree
+new Left
+new Right
+root Tree
+link Tree Left
+link Tree Right
+link Left Tree     # the back pointer a "go to parent" feature needs
+link Right Tree
+collect
+unroot Tree        # the program is done with the whole tree
+collect

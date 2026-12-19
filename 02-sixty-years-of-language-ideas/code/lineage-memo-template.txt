@@ -1,0 +1,53 @@
+LINEAGE MEMO TEMPLATE  (Project 2: The Inheritance)
+====================================================
+
+Write the memo in any editor, then export it as a PDF of 2 to 3 pages. Keep this file's
+structure; replace every <...>. Delete these instructions before you export.
+
+Rules that cost points if you break them:
+  * At least FOUR ideas. Each one must be something your language actually does this week,
+    shown with a short snippet of YOUR language's code.
+  * Every date, name and "first" is checked against a primary source (the designer's own
+    paper or manual, a language standard, an official release note, a HOPL paper) or a
+    reliable secondary one (a published history). Never an AI answer, never a wiki alone.
+  * Say "introduced", "popularized" or "named" deliberately. They are different claims.
+  * Anything you could not verify goes in the last section, not in the body.
+
+
+------------------------------------------------------------------------------------------
+TITLE:     The Lineage of <your language's name>
+AUTHOR:    <your name>
+TREND:     <the one modern trend your language is built around>
+REPO TAG:  lab-2
+------------------------------------------------------------------------------------------
+
+1. SUMMARY  (3-5 sentences)
+   Which four (or more) ideas you traced, the oldest ancestor you found, and one thing
+   that surprised you.
+
+2. IDEA ENTRIES  (repeat this block for each idea; at least four)
+
+   IDEA:            <e.g. block-structured lexical scope>
+   IN MY LANGUAGE:  <one or two sentences, plus a 3-8 line snippet of your language>
+   WHERE IN MY CODE:<file and function, e.g. interpreter.py, call()>
+   ANCESTOR:        <language, year, the people you can name with confidence>
+   CLAIM TYPE:      introduced / popularized / named   (pick one and defend it)
+   SOURCE:          <author, title, venue or publisher, year, URL or DOI>
+   RETRIEVED:       <the day you read it>
+   WHAT THE SOURCE SAYS:  <one sentence, in your words, with a page or section number>
+   WHAT I CHANGED AND WHY: <how your version differs from the ancestor, tied to your trend>
+
+3. ONE IDEA I REFUSED  (one paragraph)
+   An inherited idea you deliberately did NOT adopt (truthiness, dynamic scope, implicit
+   conversion, null, goto, ...), its ancestor, and why your trend argues against it.
+
+4. WHAT I COULD NOT VERIFY
+   Every claim you wanted to make and could not source, and what kind of source would
+   settle it. "None" is allowed only if it is true.
+
+5. AI CHECK  (also logged in ai-log.txt)
+   The paper or report you asked an assistant to summarize, how many claims in the
+   summary you checked, and how many were CONFIRMED / CORRECTED / UNVERIFIABLE.
+
+6. REFERENCES
+   Full citations, one per line, in one consistent style.

@@ -1,0 +1,3 @@
+// reject line 3: 'not' needs a Bool operand
+let n: Int = 5
+print not n

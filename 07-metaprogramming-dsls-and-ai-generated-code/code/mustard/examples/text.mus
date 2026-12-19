@@ -1,0 +1,25 @@
+// text.mus -- the string builtins: split, lower, join, str and int.
+// Runs on the tree-walker and on the VM.
+
+let line = "Alpha,BETA,Gamma"
+let parts = split(line, ",")
+print parts, len(parts)
+
+let lowered = []
+let i = 0
+while i < len(parts) {
+    append(lowered, lower(parts[i]))
+    i = i + 1
+}
+print join(lowered, " | ")
+
+// str turns any value into text, exactly as print shows it; int reads digits.
+print "count: " + str(len(parts)) + ", list: " + str([1, 2.5, "x"])
+let total = 0
+let fields = split("10 20 -5 7", " ")
+i = 0
+while i < len(fields) {
+    total = total + int(fields[i])
+    i = i + 1
+}
+print total, int(-2.75), int("042")

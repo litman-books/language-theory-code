@@ -1,0 +1,20 @@
+// bytecode_tour.mus -- a small program to read in bytecode form.
+//   python3 mustard.py --dis examples/bytecode_tour.mus      the bytecode
+//   python3 mustard.py --vm examples/bytecode_tour.mus       run it on the VM
+//
+// Things to find in the disassembly:
+//   * fib is hoisted: CONST <fn fib> and DEFINE_GLOBAL come before everything else.
+//   * Inside fib, n is GET_LOCAL 0: a slot number, not a name.
+//   * The while loop: a JUMP_IF_FALSE forward (back-patched) and a JUMP backward.
+//   * `and` compiles to JUMP_IF_FALSE_OR_POP: the right side is skipped, not evaluated.
+
+fn fib(n) {
+  if n < 2 { return n }
+  return fib(n - 1) + fib(n - 2)
+}
+
+let i = 0
+while i < 10 and fib(i) < 30 {
+  print i, fib(i)
+  i = i + 1
+}

@@ -1,0 +1,8 @@
+// accept: every primitive type, annotated
+let i: Int = 42
+let f: Float = 2.5
+let b: Bool = true
+let s: Str = "mustard"
+let n: Nil = nil
+let a: Any = "anything at all"
+print i, f, b, s, n, a

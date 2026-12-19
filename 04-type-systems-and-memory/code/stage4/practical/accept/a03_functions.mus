@@ -1,0 +1,9 @@
+// accept: typed functions and calls with the right arguments
+fn add(a: Int, b: Int) -> Int {
+  return a + b
+}
+fn mean(a: Float, b: Float) -> Float {
+  return (a + b) / 2.0
+}
+let total: Int = add(2, 3)
+print total, mean(1.0, 2), add(add(1, 2), 3)

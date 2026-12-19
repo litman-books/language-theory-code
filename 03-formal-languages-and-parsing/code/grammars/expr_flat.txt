@@ -1,0 +1,2 @@
+# expr_flat.txt -- one rule for every operator. AMBIGUOUS in precedence AND associativity.
+E -> E + E | E * E | ( E ) | n

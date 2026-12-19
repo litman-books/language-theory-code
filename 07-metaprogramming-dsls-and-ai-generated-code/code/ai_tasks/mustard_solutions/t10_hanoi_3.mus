@@ -1,0 +1,8 @@
+// t10: Towers of Hanoi, 3 disks from A to C using B
+fn hanoi(k, from, to, via) {
+    if k == 0 { return }
+    hanoi(k - 1, from, via, to)
+    print "move disk " + str(k) + " from " + from + " to " + to
+    hanoi(k - 1, via, to, from)
+}
+hanoi(3, "A", "C", "B")

@@ -1,0 +1,36 @@
+// functional.mus -- the reorder report, FUNCTIONAL style.
+// No loops and no variable is ever changed: the data flows through map, filter and
+// reduce, and each step builds a new List from the last one.
+// (Anonymous functions need the tree-walker: run without --vm.)
+
+let DATA = "widget,4,10,25,125;gadget,15,12,30,899;sprocket,0,5,20,50;gizmo,7,8,16,1999;doohickey,30,10,40,305"
+
+fn money(cents) {
+    let rest = cents % 100
+    let pennies = if_then(rest < 10, "0", "") + str(rest)
+    return "$" + str(cents / 100) + "." + pennies
+}
+
+fn if_then(test, yes, no) {
+    if test { return yes }
+    return no
+}
+
+// pad by recursion instead of a loop
+fn pad(text, width) {
+    if len(text) >= width { return text }
+    return pad(text + " ", width)
+}
+
+fn parse_item(row) {
+    let f = split(row, ",")
+    return { name: f[0], on_hand: int(f[1]), reorder_at: int(f[2]), up_to: int(f[3]), cost: int(f[4]) }
+}
+
+let items = map(split(DATA, ";"), parse_item)
+let low = filter(items, fn(it) => it.on_hand < it.reorder_at)
+let orders = map(low, fn(it) => { name: it.name, qty: it.up_to - it.on_hand, cost: it.cost })
+let lines = map(orders, fn(o) => pad(o.name, 10) + "order " + str(o.qty) + " x " + money(o.cost) + " = " + money(o.qty * o.cost))
+let total = reduce(orders, fn(sum, o) => sum + o.qty * o.cost, 0)
+
+print join(["REORDER REPORT", join(lines, "\n"), "items to reorder: " + str(len(orders)), "total cost: " + money(total)], "\n")

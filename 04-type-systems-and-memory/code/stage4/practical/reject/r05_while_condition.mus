@@ -1,0 +1,6 @@
+// reject line 4: the condition of a while must be a Bool, not a Str
+let s: Str = "go"
+let i: Int = 0
+while s {
+  i = i + 1
+}

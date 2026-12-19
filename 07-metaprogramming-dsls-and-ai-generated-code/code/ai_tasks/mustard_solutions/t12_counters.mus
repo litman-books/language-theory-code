@@ -1,0 +1,14 @@
+// t12: two independent counters made by one function (closures)
+fn make_counter() {
+    let count = 0
+    return fn() {
+        count = count + 1
+        return count
+    }
+}
+let x = make_counter()
+let y = make_counter()
+print x()
+print x()
+print y()
+print x()

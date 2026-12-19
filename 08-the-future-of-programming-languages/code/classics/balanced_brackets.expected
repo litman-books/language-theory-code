@@ -1,0 +1,9 @@
+"()" -> balanced
+"([]{})" -> balanced
+"([)]" -> unbalanced
+"((" -> unbalanced
+"{[()()]}" -> balanced
+"" -> balanced
+"}{" -> unbalanced
+"f(a[1], {b: 2})" -> balanced
+600 brackets: 600 true false

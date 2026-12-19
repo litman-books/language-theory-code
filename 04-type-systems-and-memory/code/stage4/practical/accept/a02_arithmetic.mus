@@ -1,0 +1,6 @@
+// accept: Int and Float arithmetic, and Int widening to Float
+let whole: Int = 7 / 2 + 7 % 2
+let ratio: Float = 7 / 2.0
+let widened: Float = whole
+let mixed: Float = whole * ratio - 1
+print whole, ratio, widened, mixed, -whole

@@ -1,0 +1,8 @@
+// broken.fsm -- every mistake the .fsm checker catches, reported in one run.
+machine broken
+states a, b
+start c
+a on x -> b
+a on x -> a
+b on y -> nowhere
+test "xy"

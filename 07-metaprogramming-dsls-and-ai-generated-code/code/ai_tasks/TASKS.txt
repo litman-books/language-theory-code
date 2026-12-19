@@ -1,0 +1,136 @@
+THE AI TEST: THE FIXED TASK LIST (Project 7, Part 3)
+====================================================
+
+You give a code model ONLY your specification (spec.txt) and the tasks below, ask it for
+one program per task, and measure how many of its programs print exactly the right
+output. Everything here is fixed so that run 1 and run 2 differ in one thing only: the
+specification.
+
+  expected/            the exact output of every task (NAME.expected)
+  mustard_solutions/   hand-written Mustard solutions, used ONLY to check that the
+                       expected files are right (see "Check the oracle first" below)
+
+
+RULES OF THE EXPERIMENT
+-----------------------
+1. Pick your tasks BEFORE you prompt: at least 10 of the 12 tasks t01-t12 (all 12 is
+   better). If your language cannot express a task, swap it for a reserve task r1-r3.
+   Write the list, and the reason for every swap, in design-log.txt. Use the same list
+   in run 1 and run 2.
+2. The model sees spec.txt and the task lines below. It never sees your source code,
+   your examples, your tests or the expected files.
+3. Use a fresh conversation for each run, with no earlier messages and no memory of
+   run 1. Turn off web browsing, file access and code execution if the tool has them; a
+   model that can read your public repository is no longer reading only your spec. If you
+   cannot turn them off, say so in the report.
+4. Use the same model, the same settings and the same prompt text in both runs. Only
+   the SPECIFICATION part changes.
+5. Save each program exactly as the model gave it, as NAME.EXT (for example
+   t01_sum_to_100.mus for Mustard), in run1/ or run2/. Do not fix anything by hand. A
+   reply with no program for a task counts as a program that prints nothing (save an
+   empty file).
+6. Paste every prompt and every full response into ai-log.txt.
+
+
+THE PROMPT (copy it exactly; fill in the two blanks)
+----------------------------------------------------
+You are writing programs in a new programming language called ____. You have never
+seen it before. Everything you know about it is in the specification below. Use only
+what the specification says exists.
+
+For each task, reply with one complete program in a code block, with the task's name
+(for example t01_sum_to_100) on the line just before the block. Each program must print
+exactly the output the task describes, and nothing else: no extra text, no blank lines.
+
+=== SPECIFICATION ===
+____ (paste all of spec.txt here)
+=== TASKS ===
+(paste the task lines you chose, from the list below)
+
+
+THE TASKS
+---------
+Every task prints whole numbers in plain decimal and the exact words shown, one item per
+line. No task prints a Bool, a Float or a list, so the expected output does not depend
+on how your language prints those. (If your language truly cannot print one of these
+lines as written, for example because every number prints with a unit, change that
+.expected file ONCE, before run 1, and record why in design-log.txt.)
+
+t01_sum_to_100      Print the sum of the integers from 1 to 100 inclusive, computed
+                    with a loop.                                [loops, arithmetic]
+t02_factorial_20    Define a recursive function that computes n factorial and print
+                    the factorial of 20.                        [recursion, large Int]
+t03_fizzbuzz_15     For each n from 1 to 15, print one line: FizzBuzz if n is divisible
+                    by 15, Fizz if by 3, Buzz if by 5, otherwise n.  [conditionals]
+t04_fibonacci_10    Print the first 10 Fibonacci numbers, starting 0, 1, one per
+                    line.                                       [loops]
+t05_count_primes    Print how many prime numbers are less than 1000.   [functions]
+t06_gcd             Define a function gcd(a, b) using Euclid's algorithm and print
+                    gcd(1071, 462).                             [functions]
+t07_collatz_27      Start at n = 27. Until n is 1, replace n by n/2 if n is even and by
+                    3n + 1 if n is odd. Print the number of replacements.
+                                                                [loops, integer division]
+t08_digit_sum       Compute 2 to the power 20 with a loop, then print the sum of its
+                    decimal digits.                    [integer division, remainder]
+t09_reverse_string  Print the text stressed written backwards.  [string indexing]
+t10_hanoi_3         Solve the Towers of Hanoi for 3 disks, moving them from peg A to
+                    peg C using peg B, with a recursive function. Print each move as
+                    a line of the form: move disk 1 from A to C
+                                                                [recursion, text output]
+t11_sort_list       Put the list 5, 3, 8, 1, 9, 2 in ascending order with a sorting
+                    algorithm the program writes itself (no built-in sort), then print
+                    the numbers one per line.                   [lists, assignment]
+t12_counters        Write a function make_counter() that returns a new counter
+                    function; each call of a counter returns 1, then 2, then 3, and
+                    so on, and two counters do not share their count. Make counters x
+                    and y, then print x(), x(), y(), x() in that order, one per line.
+                                                                [closures]
+
+RESERVE TASKS (only to replace a task your language cannot express)
+r1_balanced         For each of the texts ([]), ([)] and ((, print balanced if its
+                    round and square brackets are properly matched and nested, and
+                    unbalanced otherwise.                       [strings, lists]
+r2_largest          Print the largest number in the list 12, 45, 7, 23, 56, 89, 34,
+                    found with a loop.                          [lists]
+r3_hanoi_count      Print how many moves it takes to solve the Towers of Hanoi with 10
+                    disks, computed by a recursive function.    [recursion]
+
+
+CHECK THE ORACLE FIRST
+----------------------
+Before any model sees a task, write your OWN solution to every task you chose, in your
+language, and run the harness on them. If your own solutions do not all pass, either an
+expected file or your interpreter is wrong, and the AI Test would be measuring your
+mistakes instead of your specification. Mustard's check, from the stage directory:
+
+  cd code/mustard
+  python3 ai_test_harness.py ../ai_tasks/mustard_solutions --expected-dir ../ai_tasks/expected
+
+(All 15 pass on the tree-walker. With --vm, t12_counters is an ERROR, because Mustard's
+VM does not run closures; that is a property of the VM, not of the task.)
+
+
+RUNNING THE HARNESS ON YOUR LANGUAGE
+------------------------------------
+Copy code/mustard/ai_test_harness.py into your repository. It runs each program as
+
+  python3 PATH-TO-YOUR-ENTRY-SCRIPT NAME.EXT        (in the program's own directory)
+
+so point --mustard at your interpreter's entry script. Then change three things, and
+note each change in design-log.txt:
+
+  * find_candidates() collects files ending in ".mus": use your extension.
+  * main() finds the expected file with basename(path)[:-4]: the 4 is the length of
+    ".mus"; use the length of your extension (or os.path.splitext).
+  * EXIT_STATIC, EXIT_RUNTIME = 65, 70 are Mustard's exit statuses for an error found
+    before running and an error while running. Use yours. Any other non-zero status is
+    still an ERROR; the detail column just says "crashed (exit N)".
+
+Your interpreter must print program output to standard output and errors to standard
+error, and exit non-zero on an error. Then:
+
+  python3 ai_test_harness.py run1 --expected-dir ai_tasks/expected --mustard mylang.py --timeout 5
+  python3 ai_test_harness.py run2 --expected-dir ai_tasks/expected --mustard mylang.py --timeout 5
+
+Add --verbose for a diff of every FAIL and the full error of every ERROR, and
+--json run1.json to keep the results.

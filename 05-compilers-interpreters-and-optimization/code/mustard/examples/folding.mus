@@ -1,0 +1,19 @@
+// folding.mus -- what -O does, and what it must not do.
+//   python3 mustard.py --dis examples/folding.mus       before
+//   python3 mustard.py --dis -O examples/folding.mus    after: 86400, no dead branch
+//   python3 mustard.py -O --vm examples/folding.mus     same output either way
+
+let seconds_per_day = 60 * 60 * 24       // folded to CONST 86400
+print seconds_per_day
+if 10 > 5 {                              // the condition folds to true, so only this
+  print "always"                         // block survives
+} else {
+  print "never"
+}
+while 1 > 2 { print "never runs" }       // removed entirely
+
+fn risky(d) {
+  return 100 / d                         // NOT folded: d is unknown at compile time
+}
+print risky(4)
+print "-7 / 2 is", -7 / 2                // folded with Mustard's rule, not Python's /

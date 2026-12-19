@@ -1,0 +1,21 @@
+// free_name_capture.mus -- the capture that Mustard's gensym does NOT prevent.
+//
+// Gensym renames the names a macro DECLARES, so a macro cannot capture the
+// caller's variables. The other direction is open: a name the template USES but
+// does not declare (a "free" name, here `limit`) is looked up wherever the
+// expansion lands, so a local variable at the call site can capture it.
+// See "Known limits" in the Mustard reference (Appendix B). Run it from the
+// stage directory:
+//     python3 mustard.py ../free_name_capture.mus
+//     python3 mustard.py --expand ../free_name_capture.mus
+
+let limit = 100
+
+macro in_range(e) => 0 <= e and e < limit     // means the GLOBAL limit, 100
+
+print "top level:", in_range!(42)             // true: limit is 100 here
+
+fn check_small(limit) {                       // this parameter is also called limit
+    print "inside check_small:", in_range!(42)   // the macro's limit now means 5
+}
+check_small(5)

@@ -1,0 +1,40 @@
+// scope_demo.mus -- one program, two scoping rules.
+//
+//   python3 mustard.py examples/scope_demo.mus                  lexical scope (the default)
+//   python3 mustard.py --dynamic-scope examples/scope_demo.mus  dynamic scope
+//
+// show_x mentions x but does not declare it. WHICH x does it mean?
+//   Lexical scope: the x visible where show_x is WRITTEN, the global one.
+//   Dynamic scope: the x of whoever CALLED show_x most recently.
+
+let x = "the global x"
+
+fn show_x() {
+  print "  show_x sees", x
+}
+
+fn caller() {
+  let x = "caller's own x"
+  show_x()
+}
+
+print "called from the top level:"
+show_x()
+print "called from inside caller():"
+caller()
+
+// The same question with numbers: under dynamic scope, scale() picks up whatever
+// `factor` its caller happens to have, so the "same" function computes different things.
+let factor = 10
+
+fn scale(n) {
+  return n * factor
+}
+
+fn tripler(n) {
+  let factor = 3
+  return scale(n)
+}
+
+print "scale(5) =", scale(5)
+print "tripler(5) =", tripler(5)

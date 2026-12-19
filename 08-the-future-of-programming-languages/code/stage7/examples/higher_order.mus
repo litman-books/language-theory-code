@@ -1,0 +1,26 @@
+// higher_order.mus -- map, filter and reduce take a FUNCTION as an argument.
+// Named top-level functions are values, so this runs on the tree-walker AND on
+// the VM. (anonymous.mus shows the same idea with fn(x) => ... expressions.)
+
+fn square(x) { return x * x }
+fn is_even(x) { return x % 2 == 0 }
+fn add(total, x) { return total + x }
+fn longer(best, word) {
+    if len(word) > len(best) { return word }
+    return best
+}
+
+let numbers = range(1, 11)
+print numbers
+print map(numbers, square)
+print filter(numbers, is_even)
+print reduce(numbers, add, 0)
+print reduce(map(filter(numbers, is_even), square), add, 0)   // 4+16+36+64+100
+
+let words = split("the quick brown fox jumps over the lazy dog", " ")
+print reduce(words, longer, "")
+
+// A function stored in a variable or a list is called like any other.
+let f = square
+let pipeline = [square, square]
+print f(3), pipeline[1](pipeline[0](2))

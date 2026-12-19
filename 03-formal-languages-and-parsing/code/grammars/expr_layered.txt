@@ -1,0 +1,5 @@
+# expr_layered.txt -- one nonterminal per precedence level; left recursion makes the
+# operators left-associative. Unambiguous, but NOT LL(1) (try first_follow.py on it).
+E -> E + T | T
+T -> T * F | F
+F -> ( E ) | n

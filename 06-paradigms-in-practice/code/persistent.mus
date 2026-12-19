@@ -1,0 +1,40 @@
+// persistent.mus -- a persistent (immutable, shared) list built from Records.
+// Run it from this chapter's code folder:
+//   python3 mustard/mustard.py persistent.mus        (runs on --vm too)
+//
+// A cons cell is { head, tail }. "Adding" to a list never changes it: cons makes a
+// NEW cell that points at the old list, so every version stays valid and the
+// versions SHARE their common tail instead of copying it (structural sharing).
+
+fn cons(head, tail) { return { head: head, tail: tail } }
+
+fn show_list(node) {
+    let out = []
+    while node != nil {
+        append(out, node.head)
+        node = node.tail
+    }
+    return out
+}
+
+fn sum(node) {
+    if node == nil { return 0 }
+    return node.head + sum(node.tail)
+}
+
+let base = cons(3, cons(2, cons(1, nil)))
+let a = cons(10, base)        // a new version: 10 3 2 1
+let b = cons(20, base)        // another version: 20 3 2 1; base itself is untouched
+print show_list(base), show_list(a), show_list(b)
+print "sums:", sum(base), sum(a), sum(b)
+
+// Sharing is safe ONLY while nobody mutates. Mustard cannot stop this line;
+// a language with immutable records would reject it.
+base.head = 99
+print "after base.head = 99:", show_list(a), show_list(b)
+
+// The same trap with an ordinary List: two names, one value.
+let stock = [4, 15, 0]
+let snapshot = stock          // NOT a copy
+stock[0] = 40
+print "snapshot sees the change:", snapshot

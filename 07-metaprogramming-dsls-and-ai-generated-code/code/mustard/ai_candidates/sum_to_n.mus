@@ -1,0 +1,8 @@
+// Task: print the sum of the integers 1 through 100.
+let total = 0
+let n = 1
+while n <= 100 {
+    total = total + n
+    n = n + 1
+}
+print total

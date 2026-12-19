@@ -1,0 +1,18 @@
+// t11: sort a list with insertion sort (no built-in sort)
+let xs = [5, 3, 8, 1, 9, 2]
+let i = 1
+while i < len(xs) {
+    let j = i
+    while j > 0 and xs[j - 1] > xs[j] {
+        let tmp = xs[j]
+        xs[j] = xs[j - 1]
+        xs[j - 1] = tmp
+        j = j - 1
+    }
+    i = i + 1
+}
+let k = 0
+while k < len(xs) {
+    print xs[k]
+    k = k + 1
+}

@@ -1,0 +1,13 @@
+// t08: the sum of the decimal digits of 2 to the 20th, computed
+let p = 1
+let k = 0
+while k < 20 {
+    p = p * 2
+    k = k + 1
+}
+let sum = 0
+while p > 0 {
+    sum = sum + p % 10
+    p = p / 10          // Int / Int is floor division in Mustard
+}
+print sum

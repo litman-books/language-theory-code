@@ -1,0 +1,3 @@
+# dangling_else.txt -- the classic statement grammar with an optional else. AMBIGUOUS.
+# c stands for any condition and x for any other statement.
+S -> if c then S | if c then S else S | x

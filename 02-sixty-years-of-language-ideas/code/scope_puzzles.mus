@@ -1,0 +1,42 @@
+// scope_puzzles.mus -- three more programs whose answers depend on the scoping rule.
+// Run it both ways from the chapter's code/ folder:
+//
+//   python3 mustard/mustard.py scope_puzzles.mus                   lexical (the default)
+//   python3 mustard/mustard.py --dynamic-scope scope_puzzles.mus   dynamic
+//
+// Predict every line under BOTH rules before you run it.
+
+// Puzzle 1: assignment, not just reading. Whose `count` does bump() change?
+let count = 0
+fn bump() {
+  count = count + 1
+}
+fn run_twice() {
+  let count = 100
+  bump()
+  bump()
+  print "1. inside run_twice, count =", count
+}
+run_twice()
+print "1. at the top level, count =", count
+
+// Puzzle 2: a parameter is a variable in the call's frame, so it can be found too.
+let n = -1
+fn peek() {
+  return n
+}
+fn countdown(n) {
+  if n == 0 { return peek() }
+  return countdown(n - 1)
+}
+print "2. countdown(3) sees n =", countdown(3)
+
+// Puzzle 3: a name that does not exist where the function is written.
+fn greet() {
+  print "3. hello,", who
+}
+fn alice() {
+  let who = "Alice"
+  greet()
+}
+alice()

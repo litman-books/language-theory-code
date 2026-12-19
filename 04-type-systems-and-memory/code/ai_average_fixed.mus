@@ -1,0 +1,7 @@
+// ai_average_fixed.mus -- nil replaced, so the checker is satisfied. Is it right?
+//   cd stage4 && python3 mustard.py ../ai_average_fixed.mus
+fn average(total: Int, count: Int) -> Float {
+  if count == 0 { return 0.0 }
+  return total / count
+}
+print average(11, 3)

@@ -1,0 +1,18 @@
+// logic.mus -- Booleans, comparison, and short-circuit evaluation.
+
+let a = 3
+let b = 5
+print a < b, a == b, a != b, not (a < b)
+print 1 == 1.0, "abc" < "abd", true == 1    // numbers compare by value; Bool is not a number
+
+// `and` stops as soon as the answer is known, so the division by zero never runs.
+let zero = 0
+print zero != 0 and 10 / zero > 1
+print zero == 0 or 10 / zero > 1
+
+// Mustard has strict Booleans: conditions must be true or false, never 0 or "".
+fn sign(n) {
+  if n > 0 { return "positive" } else if n < 0 { return "negative" }
+  return "zero"
+}
+print sign(-4), sign(0), sign(9)

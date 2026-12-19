@@ -1,0 +1,5 @@
+// reject line 3: the function promises an Int but returns a Str
+fn answer() -> Int {
+  return "forty-two"
+}
+print answer()

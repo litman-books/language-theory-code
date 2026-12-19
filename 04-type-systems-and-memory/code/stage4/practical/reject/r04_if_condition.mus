@@ -1,0 +1,5 @@
+// reject line 3: the condition of an if must be a Bool, not an Int
+let count: Int = 3
+if count {
+  print "nonzero"
+}

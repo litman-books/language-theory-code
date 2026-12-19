@@ -1,0 +1,16 @@
+examples/several_errors.mus:6:5: syntax error: expected a variable name after 'let', found '='
+  6 | let = 5                      // missing the variable name
+    |     ^
+examples/several_errors.mus:8:19: syntax error: expected an expression, found '*'
+  8 |   total = total + * 2        // an operator where an operand belongs
+    |                   ^
+examples/several_errors.mus:10:13: lexical error: unexpected character '$'
+  10 | print total $ 1              // not a token at all; with $ skipped, the line reads
+     |             ^
+examples/several_errors.mus:10:15: syntax error: expected a newline or ';' after the statement, found '1'
+  10 | print total $ 1              // not a token at all; with $ skipped, the line reads
+     |               ^
+examples/several_errors.mus:13:12: syntax error: expected ')' to end the argument list, found '2'
+  13 | print ok(1 2)                // a missing comma
+     |            ^
+5 errors

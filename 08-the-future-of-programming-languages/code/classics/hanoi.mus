@@ -1,0 +1,23 @@
+// hanoi.mus -- the Towers of Hanoi. To move n disks from A to C: move n-1 out of the
+// way onto B, move the largest disk, then move the n-1 back on top of it.
+// The number of moves is 2^n - 1.
+
+let moves = 0
+
+fn hanoi(n, from, to, via, show) {
+    if n == 0 {
+        return
+    }
+    hanoi(n - 1, from, via, to, show)
+    moves = moves + 1
+    if show {
+        print "move disk " + str(n) + " from " + from + " to " + to
+    }
+    hanoi(n - 1, via, to, from, show)
+}
+
+hanoi(3, "A", "C", "B", true)
+print "moves for 3 disks:", moves
+moves = 0
+hanoi(14, "A", "C", "B", false)
+print "moves for 14 disks:", moves

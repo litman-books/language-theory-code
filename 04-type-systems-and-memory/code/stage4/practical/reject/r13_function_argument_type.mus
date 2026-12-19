@@ -1,0 +1,6 @@
+// reject line 6: apply needs a function as its first argument, not an Int
+fn apply(f: fn(Int) -> Int, x: Int) -> Int {
+  return f(x)
+}
+fn inc(n: Int) -> Int { return n + 1 }
+print apply(5, inc(1))

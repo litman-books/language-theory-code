@@ -1,0 +1,117 @@
+DESIGN PAPER TEMPLATE -- PROJECT 8, THE LANGUAGE INVESTIGATION
+==============================================================
+
+Write the paper in any editor and submit ONE PDF, design-paper.pdf, at the top of your
+repository at tag v1.0. Length: 8 to 12 pages of body text, figures and tables (references
+and appendices do not count). Use a readable font at 11 or 12 point. Delete every
+[bracketed guidance line] before you export. The page budgets below are guides; the 8-12
+total is a rule.
+
+The paper is an ARGUMENT: these goals, served by these decisions, are supported by this
+evidence, within these limits. Every section serves that sentence.
+
+------------------------------------------------------------------------------------------
+TITLE      <Language name>: <one line saying what the language is for>
+AUTHOR     <your name>
+RELEASE    v1.0, <repository URL>
+------------------------------------------------------------------------------------------
+
+ABSTRACT  (150-200 words)
+  [The trend. The language in one sentence. Your three strongest results, each with its
+   condition ("N of the 10 classics run; between Ax and Bx the time of CPython <version>,
+   on one named machine").
+   The most important limitation. No result here that is not in sections 5-8.]
+
+1. THE TREND AND THE DESIGN GOALS  (about 1 page)
+  1.1 The trend. [Answer the four questions: what error it moves, and to when; who pays,
+      and in what currency; what it makes hard to say; what happens at its edge. Name two
+      established languages that carry the trend, and say what each does at the edge.]
+  1.2 Design goals. [Three to five, each testable. After each, name the section and the
+      evidence that will confirm or refute it.]
+  1.3 Non-goals. [What you deliberately did not attempt, and why.]
+
+2. RELATED LANGUAGES  (about half a page)
+  [Two or three real languages or papers your design learned from or argues with. Say
+   what you took and what you rejected. You must have opened every source you cite.]
+
+3. THE LANGUAGE  (2 to 3 pages)
+  3.1 A first program, and its output.
+  3.2 Syntax. [The key productions from grammar.ebnf. The full grammar stays in the repo.]
+  3.3 Semantics. [Values and types, scope, evaluation order, what an error looks like.]
+  3.4 The trend in action. [One program your language ACCEPTS that shows the trend's
+      benefit. One program it REJECTS, with the exact error text it prints.]
+  3.5 Key decisions. A table, five or six rows:
+        decision | chosen | rejected alternative | what the choice costs | evidence
+  3.6 Differences from Mustard. [The syntax differences, and at least one semantic
+      decision tied to your trend. Point to the design-log entry for each.]
+
+4. IMPLEMENTATION ARCHITECTURE  (about 1 page)
+  [The pipeline (a diagram is welcome): lexer, parser, checker, compiler/VM or
+   tree-walker. Modules with their line counts. The one implementation decision that
+   mattered most. How it is tested: how many tests, and what they cover.]
+
+5. RESULTS ON THE CLASSICS AND TWO CONTEMPORARY PROBLEMS  (about 1 page)
+  [A table: problem | runs? | lines (yours / Mustard / Python) | engines | notes.
+   For each classic you did not run, the missing feature. For each contemporary
+   problem, why it is contemporary and what it shows about the trend.]
+
+6. PERFORMANCE  (about 1 page)
+  [Method: warm-up count, repetitions, median and IQR, outputs checked before timing.
+   Machine and host versions, printed by the script. The table from compare/results.txt.
+   Then the claims, each with its condition. Say which rows' ratios you do not trust
+   (a tiny baseline) and why.]
+
+7. USABILITY  (about 1 page)
+  [Participants as P1, P2, ... with their programming background in one line each. The
+   three tasks. A table: task | P1 time | P1 failed runs | P2 time | P2 failed runs |
+   finished? Then the confusions in their own words, and what you changed because of them.
+   This is a formative study: report problems found, not rates.]
+
+8. SCALABILITY  (about half a page)
+  [What happens as inputs grow (time per doubling), as programs grow (checker, compiler,
+   error recovery), as recursion deepens, and as code is split across files.]
+
+9. LIMITATIONS AND THREATS TO VALIDITY  (half a page to a page)
+  Internal:  [could your harness, tests or timing be wrong?]
+  External:  [one machine, a few participants, ten programs: what does not generalize?]
+  Construct: [does each measure measure what you say it does?]
+  [Then the language's own known limits, stated plainly.]
+
+10. ETHICS: ACCESSIBILITY, FAIRNESS AND POTENTIAL MISUSE  (about 1 page)
+  [Specific to YOUR language. Accessibility: what you checked (for example, reading the
+   classics aloud) and what you found. Fairness: who pays the learning cost; the
+   language of keywords and errors. Misuse: one plausible misuse and the design
+   response. A generic paragraph about the industry earns little.]
+
+11. REFLECTION: THE DESIGNER'S RESPONSIBILITY  (about half a page)
+  [One decision in your language: the people it serves, the people it may fail, and what
+   you owe them because of it. Engage the week's question in your own words.]
+
+12. RESPONSES TO THE BRIEFING  (about half a page)
+  [The briefing came before this paper. List each question you were asked there (in a
+   sentence each, no names), and for each: what you checked, what you found, and what
+   changed in the language, the evidence or this paper because of it. "Nothing changed,
+   because ..." is an acceptable answer when it is true. Also list any result that
+   changed between the briefing and v1.0, old value beside new.]
+
+13. CONCLUSION  (one paragraph)
+  [The thesis again, now with its evidence attached. What v2.0 would change first.]
+
+REFERENCES
+  [Every source you cite, complete enough that a reader can find it. Opened by you.]
+
+APPENDIX A. AI USE STATEMENT  (does not count toward the pages)
+  [Which assistants you used and for what; what you kept, what you changed, how you
+   verified it. The full record is ai-log.txt; summarize it here in a paragraph.]
+
+APPENDIX B. ANYTHING ELSE  (optional: full grammar, raw tables, task sheets)
+
+------------------------------------------------------------------------------------------
+BEFORE YOU EXPORT THE PDF
+  [ ] Every number in the paper traces to a file in the repository at v1.0.
+  [ ] Every timing table names the machine, the host versions and the method.
+  [ ] No participant is named; they are P1, P2, ...
+  [ ] Every citation was opened and says what you claim it says.
+  [ ] The rejected program in 3.4 really prints the error you quote (run it again).
+  [ ] Section 12 answers every question asked at your briefing.
+  [ ] 8-12 pages of body; all thirteen sections present; every bracketed line deleted.

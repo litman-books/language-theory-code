@@ -1,0 +1,88 @@
+USABILITY STUDY PROTOCOL -- PROJECT 8, THE LANGUAGE INVESTIGATION
+=================================================================
+
+WHAT THIS IS
+  A small FORMATIVE study: at least two people who did not build your language each write
+  three short programs from your specification alone, while you watch and write down what
+  happens. It finds problems in the design. It cannot measure rates or prove that the
+  language is "intuitive", and your paper must not claim that it does.
+
+  This is a classroom exercise, not research for publication. If you ever want to publish
+  what you collect, ask your instructor about institutional review BEFORE any session.
+
+WHO MAY TAKE PART
+  * An adult who did not help design or build your language and has not read its source.
+  * Someone who can program in at least one language (classmates, friends, colleagues).
+  * NOT someone you supervise, grade, or who depends on you in any way.
+  * Each participant is P1, P2, ... everywhere. Never write a name in the repository.
+
+BEFORE THE FIRST SESSION
+  1. Freeze the language: tag the commit (for example usability-1). Participants and your
+     paper must describe the same language.
+  2. Prepare: spec.txt (printed or on screen), a terminal where your language runs a file,
+     an empty folder for their programs, a clock, and one recording sheet per task.
+  3. Write the three tasks below, with the exact expected output of each. Solve each one
+     yourself in your language and keep your solutions out of sight.
+  4. Pilot the whole session on one person who will NOT be P1 or P2 (Reps, Rep 9). Fix
+     the tasks and the spec wording, not the person.
+
+THE CONSENT SCRIPT (read it aloud, then ask "Is that all right with you?")
+  "I'm testing my programming language, not you. If something is hard, that's the
+   language's fault, and it's exactly what I need to find. This takes about 45 minutes.
+   You can stop at any time, for any reason, and nothing happens if you do. I'll write
+   down what you do and say, but not your name; if I quote you, you'll be P1 or P2. I
+   won't record audio or video unless you agree separately. During the tasks I mostly
+   won't answer questions about the language, because I want to see where the
+   specification isn't clear. Please think aloud while you work: say what you're trying,
+   what you expect, and what surprises you."
+  Write down: consent yes/no and the time. If no, stop. Keep no data from that session.
+
+THE THREE TASKS (each: one sentence of instructions plus the expected output; no code)
+  Task 1, warm-up (aim for 5 minutes): expressions, a variable, a loop, print.
+          Example: "Print the sum of the whole numbers from 1 to 100." Expected: 5050
+  Task 2, data (aim for 10 minutes): a function over a list or record.
+          Example: "Given the list of words in the starter file, print how many have more
+          than three letters." (You provide the starter file: one line, the list.)
+  Task 3, the trend (aim for 10-15 minutes): a program that cannot be written well
+          without the feature your language is built around.
+  Limit: 15 minutes per task. At the limit, stop and record "not finished".
+
+DURING EACH TASK: THE RECORDING SHEET (one per participant per task)
+  participant: P__   task: __   start: __:__
+  first correct output at: __:__    (or "not finished", or "finished with help")
+  runs: total __   failed __
+  ERRORS   time | the exact error text your language printed | what P did next
+  CONFUSIONS   time | what P said or did, IN THEIR WORDS, in quotes | spec section involved
+  HELP GIVEN   time | exactly what you said | why (which step of the stuck-point rule)
+
+THE STUCK-POINT RULE
+  Do not help, explain, or hint. Do not react to mistakes.
+  1. If P makes no progress for 3 minutes and asks for help, you may say only:
+     "Where in the specification would you look for that?"
+  2. After 5 more minutes without progress, you may name the section of the
+     specification (not explain it).
+  3. Nothing more. Record every intervention. A task finished after step 1 or 2 is
+     "finished with help", and your paper says so.
+
+AFTER THE TASKS (about 5 minutes; write the answers word for word)
+  1. What was the hardest part, and why?
+  2. Did you expect the language to do something it didn't?
+  3. Which error message helped you most, and which helped least?
+  4. If you could change one thing about the language, what would it be?
+  5. Was anything hard to read, or hard to say aloud?
+
+AFTER THE SESSION (the same day)
+  * Type every sheet into usability/usability-log.txt, one block per participant and
+    task. P-numbers only. Delete any audio or video once it is transcribed.
+  * Copy each participant's programs into usability/P1/, usability/P2/, ... unchanged.
+  * Build the summary table for the paper:
+      task | P1 time | P1 failed runs | P2 time | P2 failed runs | finished? | top confusion
+  * Write one line per confusion: what it reveals about the design, and what you changed
+    (spec wording, an error message, the syntax) or why you changed nothing.
+
+WHAT YOU MAY CLAIM, AND WHAT YOU MAY NOT
+  May:     "Both participants stalled after the error for a missing argument; P2 said
+            '...'. We rewrote the message; a third person, tried afterward, recovered
+            without help."
+  May not: "Users find the syntax intuitive."  "Errors fell by 40%."  Any rate, average
+           or significance claim from two people. Put the sample size in Threats.

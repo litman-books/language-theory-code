@@ -1,0 +1,41 @@
+// fib_memo.mus -- Fibonacci numbers, slow and fast.
+// The plain recursive version recomputes the same values over and over: fib(20) makes
+// 21891 calls. MEMOIZATION stores each answer the first time (here in a Record, keyed by
+// str(n)) so each value is computed once: fib(80) then needs only 159 calls.
+
+let calls = 0
+
+fn slow_fib(n) {
+    calls = calls + 1
+    if n < 2 {
+        return n
+    }
+    return slow_fib(n - 1) + slow_fib(n - 2)
+}
+
+let memo = {}
+
+fn fast_fib(n) {
+    calls = calls + 1
+    let key = str(n)
+    if has(memo, key) {
+        return memo[key]
+    }
+    let value = n
+    if n >= 2 {
+        value = fast_fib(n - 1) + fast_fib(n - 2)
+    }
+    memo[key] = value
+    return value
+}
+
+print "slow fib(20) =", slow_fib(20), "with", calls, "calls"
+calls = 0
+print "fast fib(80) =", fast_fib(80), "with", calls, "calls"
+let firsts = []
+let n = 0
+while n < 15 {
+    append(firsts, fast_fib(n))
+    n = n + 1
+}
+print "fib(0..14):", firsts

@@ -1,0 +1,14 @@
+// threading.mus -- the one peephole rule in Mustard's -O, made visible.
+// Run these from code/mustard:
+//   python3 mustard.py --dis ../threading.mus       instruction 16 is JUMP 19, and 19 is JUMP 2
+//   python3 mustard.py --dis -O ../threading.mus    instruction 16 now jumps straight to 2
+//   python3 mustard.py -O --vm ../threading.mus     prints 0, 2, 0 either way
+//
+// An if/else at the end of a loop body: the then-branch's jump past the else lands on
+// the loop's backward jump, so jump threading can skip the middleman.
+
+let i = 0
+while i < 3 {
+  i = i + 1
+  if i == 2 { print i } else { print 0 }
+}

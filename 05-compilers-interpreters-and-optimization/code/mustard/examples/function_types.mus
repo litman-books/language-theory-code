@@ -1,0 +1,19 @@
+// function_types.mus -- functions have types too: fn(Int) -> Int.
+
+fn apply_twice(f: fn(Int) -> Int, x: Int) -> Int {
+  return f(f(x))
+}
+
+fn add_three(n: Int) -> Int { return n + 3 }
+fn square(n: Int) -> Int { return n * n }
+
+print apply_twice(add_three, 10)   // 16
+print apply_twice(square, 3)       // 81
+
+// A function that accepts any Float also accepts every Int, so a fn(Float) -> Int fits
+// where a fn(Int) -> Int is expected (parameter types are contravariant):
+fn bucket(n: Float) -> Int {
+  if n >= 100.0 { return 100 }
+  return 0
+}
+print apply_twice(bucket, 250)     // bucket(250) is 100, bucket(100) is 100

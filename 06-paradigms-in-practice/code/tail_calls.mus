@@ -1,0 +1,21 @@
+// tail_calls.mus -- a call in TAIL position is the last thing a function does.
+// Run it from this chapter's code folder:
+//   python3 mustard/mustard.py tail_calls.mus        (and again with --vm)
+//
+// Scheme requires such calls to reuse the caller's frame, so tail recursion runs in
+// constant space, like a loop. Mustard (like Python) gives every call a new frame,
+// so even a tail call counts toward the 1000-call limit.
+
+fn count_down(n) {
+    if n == 0 { return "done" }
+    return count_down(n - 1)      // a tail call: nothing is left to do after it
+}
+
+fn count_down_loop(n) {           // what a tail-call optimizer would turn it into
+    while n > 0 { n = n - 1 }
+    return "done"
+}
+
+print "loop, 5000:", count_down_loop(5000)
+print "recursion, 900:", count_down(900)
+print "recursion, 5000:", count_down(5000)

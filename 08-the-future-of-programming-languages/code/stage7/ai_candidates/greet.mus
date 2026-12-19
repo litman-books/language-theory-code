@@ -1,0 +1,3 @@
+// Task: greet Ada by name.
+let name = "Ada"
+print f"Hello, {name}!"

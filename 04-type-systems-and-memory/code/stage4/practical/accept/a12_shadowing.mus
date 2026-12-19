@@ -1,0 +1,8 @@
+// accept: an inner block may declare a name again, with a different type
+let value: Int = 1
+{
+  let value: Str = "inner"
+  print value
+}
+let result: Int = value + 1
+print result

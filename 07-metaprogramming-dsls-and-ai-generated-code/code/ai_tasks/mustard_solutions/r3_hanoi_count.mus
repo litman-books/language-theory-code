@@ -1,0 +1,6 @@
+// r3: the number of moves for 10 disks, counted recursively
+fn moves(k) {
+    if k == 0 { return 0 }
+    return 2 * moves(k - 1) + 1
+}
+print moves(10)

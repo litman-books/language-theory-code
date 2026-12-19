@@ -1,0 +1,10 @@
+machine divisible_by_3: 3 states, 6 transitions, reads characters
+"0" -> r0: accept
+"11" -> r0: accept
+"110" -> r0: accept
+"1001" -> r0: accept
+"1111" -> r0: accept
+"10" -> r2: reject
+"111" -> r1: reject
+"10101" -> r0: accept
+"12" -> stuck in r1 on 2: reject

@@ -1,0 +1,14 @@
+// several_errors.mus -- this program is WRONG on purpose. Run it to see panic-mode
+// recovery report every syntax error in one run instead of stopping at the first:
+//   python3 mustard.py examples/several_errors.mus
+
+let total = 0
+let = 5                      // missing the variable name
+while total < 10 {
+  total = total + * 2        // an operator where an operand belongs
+}
+print total $ 1              // not a token at all; with $ skipped, the line reads
+                             // `print total 1`, so a second (cascaded) error follows
+fn ok(n) { return n + 1 }
+print ok(1 2)                // a missing comma
+print "still parsed:", ok(41)

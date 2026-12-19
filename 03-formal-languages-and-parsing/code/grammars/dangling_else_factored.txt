@@ -1,0 +1,4 @@
+# dangling_else_factored.txt -- dangling_else.txt left-factored for a top-down parser.
+# Still ambiguous, so it cannot be LL(1): first_follow.py reports the conflict on else.
+S    -> if c then S Rest | x
+Rest -> else S | eps

@@ -1,0 +1,10 @@
+// accept: Bool conditions built from comparisons and and / or / not
+let x: Int = 5
+let ready: Bool = x > 3 and not (x == 4)
+if ready or x < 0 {
+  print "ready"
+} else if x == 0 {
+  print "zero"
+} else {
+  print "not ready"
+}

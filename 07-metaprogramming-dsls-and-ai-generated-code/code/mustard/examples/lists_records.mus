@@ -1,0 +1,38 @@
+// lists_records.mus -- Lists and Records, the two data structures of stage 6.
+// Runs on the tree-walker and on the VM.
+
+let primes = [2, 3, 5, 7]
+print primes, len(primes), primes[0], primes[len(primes) - 1]   // indexes start at 0
+append(primes, 11)
+primes[1] = 13
+print primes
+
+// A Record is a set of named fields.
+let book = { title: "Language Theory", pages: 320, tags: ["parsing", "types"] }
+print book.title, book.pages
+book.pages = book.pages + 16
+append(book.tags, "closures")
+print book
+print keys(book), has(book, "isbn"), get(book, "isbn", "none yet")
+
+// Lists and Records are REFERENCES: two names, one value.
+let alias = book
+alias.title = "Mustard"
+print book.title
+
+// Nested data and a loop over it.
+let shelf = [
+    { title: "A", pages: 100 },
+    { title: "B", pages: 250 },
+    { title: "C", pages: 75 }
+]
+let total = 0
+let n = 0
+while n < len(shelf) {
+    total = total + shelf[n].pages
+    n = n + 1
+}
+print "pages on the shelf:", total
+
+// Equality compares contents.
+print [1, [2, 3]] == [1, [2, 3]], { a: 1 } == { a: 2 }

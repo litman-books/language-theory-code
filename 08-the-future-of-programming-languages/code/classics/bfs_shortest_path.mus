@@ -1,0 +1,98 @@
+// bfs_shortest_path.mus -- the shortest path through a maze by BREADTH-FIRST SEARCH.
+// BFS visits cells in order of their distance from the start (a queue, first in first
+// out), so the first time it reaches the end it has found a shortest path. Each cell
+// remembers the cell it was reached from, so the path can be traced back.
+
+let maze = [
+    "S.#.........",
+    ".##.######..",
+    "....#....#.#",
+    "#.#.#.##.#..",
+    "..#...#..##.",
+    ".####.#.#...",
+    "......#...#E",
+]
+let rows = len(maze)
+let cols = len(maze[0])
+
+fn find(ch) {
+    let r = 0
+    while r < rows {
+        let c = 0
+        while c < cols {
+            if maze[r][c] == ch {
+                return r * cols + c
+            }
+            c = c + 1
+        }
+        r = r + 1
+    }
+    return -1
+}
+
+let start = find("S")
+let goal = find("E")
+let parent = []
+let i = 0
+while i < rows * cols {
+    append(parent, -2)          // -2: not reached yet
+    i = i + 1
+}
+parent[start] = -1              // -1: the start has no parent
+
+let queue = [start]
+let head = 0
+let visited = 0
+let steps = [[-1, 0], [1, 0], [0, -1], [0, 1]]
+while head < len(queue) and parent[goal] == -2 {
+    let cell = queue[head]
+    head = head + 1
+    visited = visited + 1
+    let r = cell / cols
+    let c = cell % cols
+    let k = 0
+    while k < 4 {
+        let nr = r + steps[k][0]
+        let nc = c + steps[k][1]
+        if nr >= 0 and nr < rows and nc >= 0 and nc < cols {
+            let next = nr * cols + nc
+            if maze[nr][nc] != "#" and parent[next] == -2 {
+                parent[next] = cell
+                append(queue, next)
+            }
+        }
+        k = k + 1
+    }
+}
+
+// Trace the path back from the goal, marking it with '*'.
+let on_path = []
+i = 0
+while i < rows * cols {
+    append(on_path, false)
+    i = i + 1
+}
+let length = 0
+let cell = parent[goal]
+while cell != start {
+    on_path[cell] = true
+    length = length + 1
+    cell = parent[cell]
+}
+
+let r = 0
+while r < rows {
+    let line = ""
+    let c = 0
+    while c < cols {
+        if on_path[r * cols + c] {
+            line = line + "*"
+        } else {
+            line = line + maze[r][c]
+        }
+        c = c + 1
+    }
+    print line
+    r = r + 1
+}
+print "shortest path:", length + 1, "steps; cells taken off the queue:", visited

@@ -1,0 +1,19 @@
+// strings.mus -- strings, + for joining, escapes, and nil.
+
+let greeting = "Hello"
+let name = "Ada"
+print greeting + ", " + name + "!"
+print "tab:\tafter a tab"
+print "a \"quoted\" word and a backslash \\"
+
+fn shout(s) {
+  print s + "!"
+}
+let result = shout("no return value")
+print result                 // a function that falls off its end returns nil
+print "Count:", 3            // print separates values with a space; "Count:" + 3 is an error
+{
+  let name = "Grace"         // a block is a scope: this name shadows the outer one
+  print greeting + ", " + name + "!"
+}
+print greeting + ", " + name + "!"

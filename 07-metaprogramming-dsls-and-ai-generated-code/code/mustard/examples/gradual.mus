@@ -1,0 +1,20 @@
+// gradual.mus -- typed and untyped code side by side (gradual typing).
+// Unannotated names have type Any, and Any fits everywhere, so the checker accepts
+// this whole file. It can only vouch for the annotated parts.
+
+fn twice(x) {                    // untyped: x is Any, the result is Any
+  return x + x
+}
+
+fn shout(s: Str) -> Str {        // typed
+  return s + "!"
+}
+
+let n: Int = 21
+print twice(n)                   // Int flows into Any: fine
+print shout(twice("ha"))         // Any flows into Str: fine statically...
+let anything = "seven"           // unannotated: Any
+print shout(anything)
+// ...but Any can hide a mistake: shout(twice(3)) passes the checker and then fails
+// at run time with "cannot apply '+' to Int and Str". Types are erased after checking;
+// nothing checks Any at the boundary. That is the price of gradual typing.

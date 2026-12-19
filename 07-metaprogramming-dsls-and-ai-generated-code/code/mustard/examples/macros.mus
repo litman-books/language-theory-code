@@ -1,0 +1,54 @@
+// macros.mus -- macros add new statements and expressions to Mustard.
+// A macro receives its arguments as SYNTAX TREES, before the program runs, and its
+// body says what code to put in place of the call. See the expansion with
+//     python3 mustard.py --expand examples/macros.mus
+
+// unless!(cond) { ... } runs the block when cond is false. It is a new control structure,
+// made without touching the parser. The block after the call is the last argument.
+macro unless(cond, body) {
+    if not cond { body }
+}
+
+// repeat!(n) { ... } runs a block n times.
+macro repeat(n, body) {
+    let count = 0
+    while count < n {
+        body
+        count = count + 1
+    }
+}
+
+// An expression macro (written with =>) stands for an expression. The argument is a
+// tree, so square!(a + 1) is (a + 1) * (a + 1): no precedence surprise, unlike a
+// text-substitution macro in C, where a + 1 * a + 1 would come out.
+macro square(e) => e * e
+
+// swap!(x, y) exchanges two variables (or list elements, or record fields).
+macro swap(a, b) {
+    let tmp = a
+    a = b
+    b = tmp
+}
+
+// check!(actual, expected) reports whether a test came out right.
+macro check(actual, expected) {
+    if actual == expected { print "ok" } else { print "FAILED: got", actual, "expected", expected }
+}
+
+let a = 4
+unless!(a > 10) { print "a is small" }
+unless!(a < 10) { print "never printed" }
+repeat!(3) { print "hip hip" }
+print square!(a + 1)
+
+let x = "left"
+let y = "right"
+swap!(x, y)
+print x, y
+
+let xs = [1, 2, 3]
+swap!(xs[0], xs[2])
+print xs
+
+check!(square!(3), 9)
+check!(len(xs), 3)

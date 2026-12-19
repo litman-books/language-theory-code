@@ -1,0 +1,5 @@
+// reject line 3: the right side of 'and' must be a Bool
+let ready: Bool = true
+if ready and 1 {
+  print "go"
+}

@@ -1,0 +1,5 @@
+capturing the loop variable i:
+3 3 3
+capturing a fresh let j per iteration:
+0 1 2
+after i = 100: 100 0

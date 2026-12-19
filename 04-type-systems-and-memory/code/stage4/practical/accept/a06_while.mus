@@ -1,0 +1,10 @@
+// accept: a while loop with a Bool condition and typed counters
+let i: Int = 0
+let sum: Int = 0
+while i < 10 {
+  sum = sum + i
+  i = i + 1
+}
+let done: Bool = i == 10
+while not done { done = true }
+print sum

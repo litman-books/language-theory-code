@@ -1,0 +1,35 @@
+// closures_in_a_loop.mus -- the classic closure puzzle, and why Mustard gets it right.
+//
+// A closure is a function value together with the environment it was created in.
+// It does not copy the VALUES of the variables it uses; it keeps the VARIABLES
+// themselves (the environment frames that hold them).
+//
+// So the question is always: how many variables are there?
+//   * i is declared once, outside the loop: ONE variable, shared by every closure.
+//     When the closures finally run, the loop has finished and i is 3.
+//   * j is declared with let INSIDE the loop body. A block makes a fresh environment
+//     each time it runs, so every trip around the loop gets its OWN j.
+// (JavaScript's old `var` behaves like i; its `let` behaves like j.)
+//
+// Run it:  python3 mustard.py examples/closures_in_a_loop.mus
+// The VM does not support closures yet, so --vm reports a clear compile error.
+
+let shared = []
+let fresh = []
+let i = 0
+while i < 3 {
+    let j = i
+    append(shared, fn() => i)    // captures the one i
+    append(fresh, fn() => j)     // captures this iteration's j
+    i = i + 1
+}
+
+print "capturing the loop variable i:"
+print shared[0](), shared[1](), shared[2]()
+print "capturing a fresh let j per iteration:"
+print fresh[0](), fresh[1](), fresh[2]()
+
+// Captured variables are live, not snapshots: changing i changes what the
+// shared closures see.
+i = 100
+print "after i = 100:", shared[0](), fresh[0]()

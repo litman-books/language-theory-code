@@ -1,0 +1,18 @@
+// turnstile.fsm -- the classic coin-operated turnstile.
+// A coin unlocks it; pushing through locks it again. Pushing a locked turnstile does
+// nothing, and a second coin is simply kept. Run it:
+//     python3 mustard.py examples/turnstile.fsm
+//     python3 mustard.py --expand examples/turnstile.fsm     (the Mustard it becomes)
+
+machine turnstile
+states locked, unlocked
+start locked
+accept locked                  // "accept" here means: the turnstile ends up locked
+
+locked   on coin -> unlocked
+locked   on push -> locked
+unlocked on coin -> unlocked
+unlocked on push -> locked
+
+test "coin push", "coin", "push push coin", "coin coin push", ""
+test "coin kick"

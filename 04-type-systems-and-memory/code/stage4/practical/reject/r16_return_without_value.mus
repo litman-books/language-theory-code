@@ -1,0 +1,9 @@
+// reject line 4: a function declared -> Int cannot use a bare return
+fn first_positive(a: Int, b: Int) -> Int {
+  if a <= 0 and b <= 0 {
+    return
+  }
+  if a > 0 { return a }
+  return b
+}
+print first_positive(1, 2)

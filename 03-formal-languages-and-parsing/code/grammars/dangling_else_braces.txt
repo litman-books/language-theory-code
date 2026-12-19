@@ -1,0 +1,2 @@
+# dangling_else_braces.txt -- Mustard's answer: every branch is a braced block.
+S -> if c { S } | if c { S } else { S } | x

@@ -1,0 +1,88 @@
+(* grammar.ebnf -- the complete grammar of Mustard, stage 6 (types from stage 4; lists,
+   records and anonymous functions from stage 6).
+
+   Notation (ISO/IEC 14977 style):
+     rule = ... ;      a rule ends with a semicolon
+     "text"            a terminal: a keyword or operator token, spelled exactly
+     NAME              a token class from the lexical grammar below (NUMBER, STRING,
+                       IDENT, NEWLINE, EOF)
+     a b               a followed by b (ISO 14977 writes "a , b"; juxtaposition reads easier)
+     a | b             a or b
+     [ a ]             zero or one a
+     { a }             zero or more a
+     ( a )             grouping
+
+   ---- Lexical grammar (implemented by TOKEN_TABLE in lexer.py) ----
+     NUMBER   [0-9]+(\.[0-9]+)?           12 is an Int, 12.5 a Float
+     STRING   "([^"\\\n]|\\[^\n])*"       escapes \n \t \" \\ ; no line breaks inside
+     IDENT    [A-Za-z_][A-Za-z0-9_]*      unless it is one of the keywords below
+     NEWLINE  a line break, EXCEPT inside ( ) or [ ] where line breaks are dropped
+     EOF      the end of the input
+     Skipped: spaces, tabs, carriage returns, and comments // to the end of the line.
+     Keywords: print let fn return if else while true false nil and or not
+     The longest match wins (maximal munch); ties go to the earlier row of the table.
+
+   ---- Rules the grammar does not show ----
+     * A NEWLINE directly after a binary operator, '=' or ',' is skipped, so a
+       statement may continue on the next line after one of them.
+     * NEWLINEs may appear before the "{" of a block and before "else", and anywhere
+       between the fields of a record_lit.
+     * A "{" at the START of a statement begins a block; anywhere an expression is
+       expected it begins a record_lit. "{}" in expression position is an empty record.
+     * A statement that starts with "fn" IDENT is an fn_decl; "fn" "(" starts a lambda.
+     * return_stmt is allowed only inside a function body (declared or lambda).
+     * In assign_or_expr, the expression before "=" must be an IDENT, or end in an
+       index_suffix or a field_suffix (x = v, xs[i] = v, r.name = v).
+     * A record_lit may not name the same field twice.
+*)
+
+program        = { separator } { statement { separator } } EOF ;
+separator      = NEWLINE | ";" ;
+end            = NEWLINE | ";" ;              (* or nothing, right before "}" or EOF *)
+
+statement      = fn_decl | if_stmt | while_stmt | block
+               | let_stmt end | return_stmt end | print_stmt end | assign_or_expr end ;
+
+let_stmt       = "let" IDENT [ ":" type ] "=" expression ;
+fn_decl        = "fn" IDENT "(" [ param { "," param } ] ")" [ "->" type ] block ;
+param          = IDENT [ ":" type ] ;
+if_stmt        = "if" expression block [ "else" ( if_stmt | block ) ] ;
+while_stmt     = "while" expression block ;
+block          = "{" { separator } { statement { separator } } "}" ;
+return_stmt    = "return" [ expression ] ;
+print_stmt     = "print" [ expression { "," expression } ] ;
+assign_or_expr = expression [ "=" expression ] ;
+
+(* Expressions, loosest-binding first. Each layer is one row group of the Pratt
+   parser's binding-power tables in parser.py:
+       or 10 | and 20 | not (prefix) 30 | comparisons 40 | + - 50 | * / % 60
+       | unary - (prefix) 70 | call, index and field (postfix) 80
+   A { } repetition means left-associative; the [ ] in comparison means
+   non-associative (a < b < c is a syntax error). *)
+
+expression     = or_expr ;
+or_expr        = and_expr { "or" and_expr } ;
+and_expr       = not_expr { "and" not_expr } ;
+not_expr       = "not" not_expr | comparison ;
+comparison     = additive [ comp_op additive ] ;
+comp_op        = "==" | "!=" | "<" | "<=" | ">" | ">=" ;
+additive       = multiplicative { ( "+" | "-" ) multiplicative } ;
+multiplicative = unary { ( "*" | "/" | "%" ) unary } ;
+unary          = "-" unary | postfix ;
+postfix        = primary { call_suffix | index_suffix | field_suffix } ;
+call_suffix    = "(" [ expression { "," expression } ] ")" ;
+index_suffix   = "[" expression "]" ;
+field_suffix   = "." IDENT ;
+primary        = NUMBER | STRING | "true" | "false" | "nil" | IDENT
+               | "(" expression ")" | list_lit | record_lit | lambda ;
+list_lit       = "[" [ expression { "," expression } [ "," ] ] "]" ;
+record_lit     = "{" [ field_init { "," field_init } [ "," ] ] "}" ;
+field_init     = IDENT ":" expression ;
+lambda         = "fn" "(" [ param { "," param } ] ")" [ "->" type ]
+                 ( "=>" expression | block ) ;
+
+(* Type annotations (stage 4). A type name is an IDENT; the checker accepts
+   Int, Float, Bool, Str, Nil, Any, List and Record. *)
+
+type           = IDENT
+               | "fn" "(" [ type { "," type } ] ")" "->" type ;

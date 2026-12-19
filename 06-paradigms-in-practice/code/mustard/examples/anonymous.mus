@@ -1,0 +1,32 @@
+// anonymous.mus -- the same higher-order functions with anonymous functions.
+//   fn(x) => expression        a one-expression function
+//   fn(x) { statements }       a function with a body
+// (Tree-walker only: anonymous functions are closures, which the VM does not support yet.)
+
+let numbers = range(1, 11)
+print map(numbers, fn(x) => x * x)
+print filter(numbers, fn(x) => x % 3 == 0)
+print reduce(numbers, fn(a, b) => a * b, 1)
+
+// A threshold captured from the surrounding scope.
+let limit = 5
+print filter(numbers, fn(x) => x > limit)
+
+// Count the words of each length; a Record key can be any Str, written with [ ].
+let words = split("a bb cc ddd e fff gggg", " ")
+let by_length = {}
+let i = 0
+while i < len(words) {
+    let key = str(len(words[i]))
+    by_length[key] = get(by_length, key, 0) + 1
+    i = i + 1
+}
+print by_length
+
+// A block-bodied anonymous function.
+let classify = fn(n: Int) -> Str {
+    if n < 0 { return "negative" }
+    if n == 0 { return "zero" }
+    return "positive"
+}
+print map([-2, 0, 7], classify)

@@ -1,0 +1,16 @@
+// calculator.mus -- Mustard stage 1 is a calculator.
+// Run it:            python3 mustard.py examples/calculator.mus
+// See the tokens:    python3 mustard.py --tokens examples/calculator.mus
+// See the tree:      python3 mustard.py --ast examples/calculator.mus
+
+print 1 + 2 * 3          // * binds tighter than +, so this is 7
+print (1 + 2) * 3        // parentheses change the tree, so this is 9
+print 10 - 3 - 2         // operators of equal precedence group to the left: 5
+print -2 * -3            // unary minus: 6
+print 2 * 3, 4 * 5       // print takes a list of values, separated by commas
+
+// A long expression may break after an operator, or anywhere inside parentheses.
+print 1 + 2 + 3 +
+      4 + 5
+print (100
+       - 1)

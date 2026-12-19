@@ -1,0 +1,3 @@
+// reject line 3: total is used but never declared
+let count: Int = 3
+print count + total

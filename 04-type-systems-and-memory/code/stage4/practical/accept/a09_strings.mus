@@ -1,0 +1,6 @@
+// accept: string concatenation and comparison
+let first: Str = "Ada"
+let last: Str = "Lovelace"
+let full: Str = first + " " + last
+let before: Bool = first < last
+print full, before

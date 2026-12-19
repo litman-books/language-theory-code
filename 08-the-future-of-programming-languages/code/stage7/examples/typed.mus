@@ -1,0 +1,27 @@
+// typed.mus -- optional type annotations, checked before the program runs.
+//   python3 mustard.py --check examples/typed.mus     check only
+//   python3 mustard.py examples/typed.mus             check, then run
+
+fn area(width: Float, height: Float) -> Float {
+  return width * height
+}
+
+fn describe(n: Int) -> Str {
+  if n < 0 {
+    return "negative"
+  } else if n == 0 {
+    return "zero"
+  } else {
+    return "positive"           // every path returns a Str, as -> Str promises
+  }
+}
+
+let w: Float = 2.5
+let h: Int = 4                  // an Int may be passed where a Float is expected
+print area(w, h)
+print describe(-3), describe(0), describe(8)
+
+fn log(message: Str) -> Nil {   // -> Nil: called for what it does, not for a value
+  print "log:", message
+}
+log("done")

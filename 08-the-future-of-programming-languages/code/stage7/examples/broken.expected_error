@@ -1,0 +1,10 @@
+examples/broken.fsm:4:1: fsm error: unknown start state 'c' (declare it on the states line)
+  4 | start c
+    | ^
+examples/broken.fsm:6:1: fsm error: 'a' on x already goes to 'b' (line 5); two choices would make the machine nondeterministic
+  6 | a on x -> a
+    | ^
+examples/broken.fsm:7:1: fsm error: unknown state 'nowhere' (declare it on the states line)
+  7 | b on y -> nowhere
+    | ^
+3 errors

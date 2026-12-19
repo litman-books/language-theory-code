@@ -1,0 +1,8 @@
+find 0: index 0 after 9 steps
+find 3: index 1 after 10 steps
+find 2997: index 999 after 10 steps
+find 1500: index 500 after 9 steps
+find 1501: index -1 after 10 steps
+find 42: index 14 after 6 steps
+find -5: index -1 after 9 steps
+find 3000: index -1 after 10 steps

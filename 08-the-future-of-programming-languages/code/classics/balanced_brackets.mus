@@ -1,0 +1,70 @@
+// balanced_brackets.mus -- are the brackets ( ) [ ] { } properly nested?
+// Push every opener on a STACK; every closer must match the opener on top.
+// Mustard has append but no pop, so the stack keeps its own `top` count: pushing writes
+// at stack[top], and popping just lowers top.
+
+fn opener_of(ch) {
+    if ch == ")" {
+        return "("
+    }
+    if ch == "]" {
+        return "["
+    }
+    if ch == "}" {
+        return "{"
+    }
+    return nil
+}
+
+fn balanced(s) {
+    let stack = []
+    let top = 0
+    let i = 0
+    while i < len(s) {
+        let ch = s[i]
+        if ch == "(" or ch == "[" or ch == "{" {
+            if top < len(stack) {
+                stack[top] = ch
+            } else {
+                append(stack, ch)
+            }
+            top = top + 1
+        } else if opener_of(ch) != nil {
+            if top == 0 {
+                return false
+            }
+            top = top - 1
+            if stack[top] != opener_of(ch) {
+                return false
+            }
+        }
+        i = i + 1
+    }
+    return top == 0
+}
+
+fn report(s) {
+    let verdict = "unbalanced"
+    if balanced(s) {
+        verdict = "balanced"
+    }
+    print "\"" + s + "\" -> " + verdict
+}
+
+let tests = ["()", "([]{})", "([)]", "((", "{[()()]}", "", "}{", "f(a[1], {b: 2})"]
+let i = 0
+while i < len(tests) {
+    report(tests[i])
+    i = i + 1
+}
+
+// A long one: 300 openers, then their 300 closers in reverse order.
+let open = ""
+let close = ""
+i = 0
+while i < 100 {
+    open = open + "([{"
+    close = "}])" + close
+    i = i + 1
+}
+print "600 brackets:", len(open + close), balanced(open + close), balanced(open + close + ")")

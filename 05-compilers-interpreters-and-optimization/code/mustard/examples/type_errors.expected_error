@@ -1,0 +1,16 @@
+examples/type_errors.mus:9:18: type error: the value of 'count': expected Int, found Str
+  9 | let count: Int = "three"            // a Str where an Int was promised
+    |                  ^
+examples/type_errors.mus:10:7: type error: average expects 2 argument(s) but got 1
+  10 | print average(1)                    // one argument missing
+     |       ^
+examples/type_errors.mus:11:18: type error: argument 2 of average: expected Int, found Bool
+  11 | print average(1, true)              // a Bool where an Int was promised
+     |                  ^
+examples/type_errors.mus:12:4: type error: the condition of 'if' must be a Bool, found Int
+  12 | if count { print "nonzero" }        // a condition must be a Bool
+     |    ^
+examples/type_errors.mus:14:1: type error: function 'sign' must return a value of type Str on every path
+  14 | fn sign(n: Int) -> Str {
+     | ^
+5 errors

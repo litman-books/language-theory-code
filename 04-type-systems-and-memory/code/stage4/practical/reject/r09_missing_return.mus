@@ -1,0 +1,7 @@
+// reject line 2: sign promises a Str but falls off the end when n >= 0
+fn sign(n: Int) -> Str {
+  if n < 0 {
+    return "negative"
+  }
+}
+print sign(1)
